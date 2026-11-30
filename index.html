@@ -20,9 +20,6 @@
       width: 100%;
       height: 100vh;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       color: white;
       font-family: sans-serif;
     }
@@ -51,41 +48,39 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 110%;
+      height: 100%;
       background: rgba(0, 0, 0, 0.35);
       z-index: 1;
     }
 
+    /* Positioned absolutely to sit directly over the video's play button */
     .content {
-      position: relative;
+      position: absolute;
       z-index: 2;
-      text-align: center;
-      padding: 20px;
+      top: 50%;  /* Nudge up/down if needed (e.g., 49% or 51%) */
+      left: 50%; /* Nudge left/right if needed (e.g., 49.5% or 50.5%) */
+      transform: translate(-50%, -50%);
     }
 
-    /* change values later */
     a {
-      display: inline-block;
-      background: cyan;
-      color: black;
-      font-size: 28px;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      padding: 18px 48px;
-      border: 3px solid white;
-      border-radius: 12px;
+      display: block;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease;
+    }
+
+    a img {
+      display: block;
+      width: 15vw;       /* Scales with screen width */
+      height: 26vh;      /* Scales with screen height to match the stretched video */
+      object-fit: fill;  /* Stretches identically to your video */
     }
 
     a:hover {
-      background: #00e5e5;
-      transform: scale(1.05);
+      transform: scale(1.08); /* Zooms in slightly when hovered */
     }
   </style>
 </head>
 <body>
-
 
   <section class="hero-section">
     <div class="video-background">
@@ -97,31 +92,30 @@
     <div class="overlay"></div>
 
     <div class="content">
-      <a href="homepage.html">Enter</a>
+      <a href="homepage.html">
+        <img src="download__1_-removebg-preview.png" alt="Enter">
+      </a>
     </div>
   </section>
-<audio id="bg-music" loop hidden>
-  <source src="geometrydashthememusic.mp3" type="audio/mpeg">
-</audio>
 
-<script>
-  // all of this is so that every time the user goes to a new page, the music continues from where it left off instead of restarting
-  const music = document.getElementById('bg-music');
+  <audio id="bg-music" loop hidden>
+    <source src="geometrydashthememusic.mp3" type="audio/mpeg">
+  </audio>
 
-  // Resume from saved position
-  const saved = parseFloat(sessionStorage.getItem('musicTime')) || 0;
-  music.currentTime = saved;
+  <script>
+    const music = document.getElementById('bg-music');
 
-  // Save position constantly and right before leaving the page
-  setInterval(() => sessionStorage.setItem('musicTime', music.currentTime), 250);
-  window.addEventListener('beforeunload', () => {
-    sessionStorage.setItem('musicTime', music.currentTime);
-  });
+    const saved = parseFloat(sessionStorage.getItem('musicTime')) || 0;
+    music.currentTime = saved;
 
-  // tries to play the music, if the browser auto blocks it, when the user interacts with the website, it will play the music
-  music.play().catch(() => {
-    document.addEventListener('click', () => music.play(), { once: true });
-  });
-</script>
+    setInterval(() => sessionStorage.setItem('musicTime', music.currentTime), 250);
+    window.addEventListener('beforeunload', () => {
+      sessionStorage.setItem('musicTime', music.currentTime);
+    });
+
+    music.play().catch(() => {
+      document.addEventListener('click', () => music.play(), { once: true });
+    });
+  </script>
 </body>
 </html>
