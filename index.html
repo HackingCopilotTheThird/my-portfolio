@@ -53,12 +53,11 @@
       z-index: 1;
     }
 
-    /* Positioned absolutely to sit directly over the video's play button */
     .content {
       position: absolute;
       z-index: 2;
-      top: 50%;  /* Nudge up/down if needed (e.g., 49% or 51%) */
-      left: 50%; /* Nudge left/right if needed (e.g., 49.5% or 50.5%) */
+      top: calc(50% + 43px); 
+      left: calc(50% + 9px); 
       transform: translate(-50%, -50%);
     }
 
@@ -70,9 +69,10 @@
 
     a img {
       display: block;
-      width: 15vw;       /* Scales with screen width */
-      height: 26vh;      /* Scales with screen height to match the stretched video */
-      object-fit: fill;  /* Stretches identically to your video */
+      width: 25vw;       
+      height: 44vh;      
+      object-fit: fill; 
+      filter: grayscale(10%) brightness(65%); 
     }
 
     a:hover {
