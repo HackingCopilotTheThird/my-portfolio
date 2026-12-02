@@ -4,11 +4,48 @@
     <meta charset="UTF-8">
     <title>Geometry Dash</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        body {
+            background-image: url('background1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        img.center-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        h1, h2 {
+            color: #918f8f;
+        }
+
+        p {
+            color: #a8a8a8;
+        }
+    </style>
 </head>
 <body>
     <audio id="bg-music" loop hidden>
   <source src="geometrydashthememusic.mp3" type="audio/mpeg">
-</audio>
+    </audio>
+
 
 <script>
   const music = document.getElementById('bg-music');
@@ -38,7 +75,7 @@
             </ul>
         </nav>
         <h1 style="text-align: center;">The Official Geometry Dash Blog</h1>
-        <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-sa7R5ENCypqzvMOmnUxPW2FJ10JPJCCA1POhPY1YqA&s=10" alt = "Geometry Dash Thumbnail" class = "center-img">
+        <img src = "theimage.png" alt = "Geometry Dash Thumbnail" class = "center-img">
         
     </header>
 
